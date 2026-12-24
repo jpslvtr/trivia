@@ -54,6 +54,11 @@ function showQuestions() {
     xhr.onreadystatechange = function() {
     if(this.readyState == 4 && this.status == 200) {
         var data = JSON.parse(this.responseText);
+        if(data["results"].length == 0) {
+            alert("That category doesn't have that many questions, pal. Try fewer.");
+            window.location.reload();
+            return;
+        }
         for(var i = 0; i < inputNum; i++) {
             var question = data["results"][i].question;
             var answer = data["results"][i].correct_answer;
